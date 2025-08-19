@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Annexure</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      margin: 0;
+      padding: 0;
+    }
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 6px 18px rgba(0,0,0,0.2);
+      width: 320px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .login-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #4facfe;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .login-container button:hover {
+      background: #00c6fb;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      background: white;
+      padding: 18px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      display: none;
+    }
+    .logout-btn {
+      float: right;
+      padding: 8px 14px;
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .logout-btn:hover {
+      background: #e60000;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid #e9e9ef;
+      padding: 8px;
+      text-align: left;
+      font-size: 14px;
+    }
+    thead th {
+      background: #f3f4f6;
+      font-weight: 600;
+    }
+    td[contenteditable="true"] {
+      background-color: #fff8dc;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login Form -->
+<div class="center" id="login-screen">
+  <div class="login-container">
+    <h2>Login</h2>
+    <form onsubmit="return loginUser(event)">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+<!-- Table Section -->
+<div class="container" id="table-section">
+  <button class="logout-btn" onclick="logoutUser()">Logout</button>
+  <h1>Annexure (Goods Earning)</h1>
+  <section id="sheet-0">
+    <table id="data-table" class="dataframe table">
+      <thead>
+        <tr>
+          <th></th>
+          <th colspan="4"><center>For the Month</center></th>      
+          <th colspan="4"><center>Upto the Month</center></th>
+        </tr>
+        <tr>
+          <th>Particulars</th>
+          <th>Budget</th>
+          <th>Previous  Year</th>
+          <th>Current year</th>
+          <th>H1</th>
+          <th>Budget</th>
+          <th>Previous  Year</th>
+          <th>Current Year</th>
+          <th>last year</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Coal</td><td contenteditable="true"><center>709.73</td><td contenteditable="true"><center>670.91</td><td contenteditable="true"><center>695.88</td><td></td><td contenteditable="true"><center>709.73</td><td contenteditable="true"><center>670.91</td><td contenteditable="true"><center>695.88</td><td></td></tr>
+        <tr><td>Cement</td><td contenteditable="true"><center>50.21</td><td contenteditable="true"><center>48.11</td><td contenteditable="true"><center>50.8</td><td></td><td contenteditable="true"><center>50.21</td><td contenteditable="true"><center>48.11</td><td contenteditable="true"><center>50.8</td><td></td></tr>
+        <tr><td>Foodgrain</td><td contenteditable="true"><center>303.44</td><td contenteditable="true"><center>327.9</td><td contenteditable="true"><center>363.95</td><td></td><td contenteditable="true"><center>303.44</td><td contenteditable="true"><center>327.9</td><td contenteditable="true"><center>363.95</td><td></td></tr>
+        <tr><td>Fertiliser</td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td></tr>
+        <tr><td>Iron & Steel</td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td></tr>
+        <tr><td>POL</td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td></tr>
+        <tr><td>Container</td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td></tr>
+        <tr><td>RMSP</td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td></tr>
+        <tr><td>Iron & Ore</td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td></tr>
+        <tr><td>Other Goods</td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td><td contenteditable="true"><center>63.53</td><td contenteditable="true"><center>77.69</td><td contenteditable="true"><center>66.88</td><td></td></tr>
+        <tr>
+          <td><b>Total</b></td>
+          <td id="total-budget"></td>
+          <td id="total-prev"></td>
+          <td id="total-current"></td>
+          <td id="total-percent"></td>
+          <td id="total-budgetyr"></td>
+          <td id="total-prevyr"></td>
+          <td id="total-currentyr"></td>
+          <td id="total-percentyr"></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+// === CONFIG SWITCH ===
+let enableLogin = true;  // set false to skip login
+
+function loginUser(event) {
+  event.preventDefault();
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+
+  if(user === "admin" && pass === "1234"){
+    document.getElementById("login-screen").style.display = "none";
+    document.getElementById("table-section").style.display = "block";
+  } else {
+    alert("Invalid username or password!");
+  }
+}
+
+function logoutUser() {
+  document.getElementById("table-section").style.display = "none";
+  document.getElementById("login-screen").style.display = "flex";
+  document.getElementById("username").value = "";
+  document.getElementById("password").value = "";
+}
+
+function recalcTable() {
+    const table = document.getElementById("data-table");
+    if (!table) return;
+    let totalBudget = 0, totalPrev = 0, totalCurrent = 0;
+    let totalBudgetyr = 0, totalPrevyr = 0, totalCurrentyr = 0;
+
+    for (let i = 1; i < table.rows.length - 1; i++) {
+        let budget = parseFloat(table.rows[i].cells[1].innerText) || 0;
+        let prev = parseFloat(table.rows[i].cells[2].innerText) || 0;
+        let curr = parseFloat(table.rows[i].cells[3].innerText) || 0;
+        table.rows[i].cells[4].innerText = prev !== 0 ? ((curr - prev) / prev * 100).toFixed(2) + "%" : "";
+
+        let budgetyr = parseFloat(table.rows[i].cells[5].innerText) || 0;
+        let prevyr = parseFloat(table.rows[i].cells[6].innerText) || 0;
+        let curryr = parseFloat(table.rows[i].cells[7].innerText) || 0;
+        table.rows[i].cells[8].innerText = prevyr !== 0 ? ((curryr - prevyr) / prevyr * 100).toFixed(2) + "%" : "";
+
+        totalBudget += budget;
+        totalPrev += prev;
+        totalCurrent += curr;
+        totalBudgetyr += budgetyr;
+        totalPrevyr += prevyr;
+        totalCurrentyr += curryr;
+    }
+
+    document.getElementById("total-budget").innerText = totalBudget.toFixed(2);
+    document.getElementById("total-prev").innerText = totalPrev.toFixed(2);
+    document.getElementById("total-current").innerText = totalCurrent.toFixed(2);
+    document.getElementById("total-percent").innerText = totalPrev !== 0 ? ((totalCurrent - totalPrev) / totalPrev * 100).toFixed(2) + "%" : "";
+    document.getElementById("total-budgetyr").innerText = totalBudgetyr.toFixed(2);
+    document.getElementById("total-prevyr").innerText = totalPrevyr.toFixed(2);
+    document.getElementById("total-currentyr").innerText = totalCurrentyr.toFixed(2);
+    document.getElementById("total-percentyr").innerText = totalPrevyr !== 0 ? ((totalCurrentyr - totalPrevyr) / totalPrevyr * 100).toFixed(2) + "%" : "";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (!enableLogin) {
+    document.getElementById("login-screen").style.display = "none";
+    document.getElementById("table-section").style.display = "block";
+  }
+  document.querySelectorAll("#data-table td[contenteditable='true']").forEach(cell => {
+    cell.addEventListener("input", recalcTable);
+  });
+  recalcTable();
+});
+</script>
+</body>
+</html>
